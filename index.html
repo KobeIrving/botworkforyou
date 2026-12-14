@@ -308,7 +308,7 @@ async function buildMemo(code,desc,unit,jobs,dateStr){const o=await openDocx(MEM
   return saveDocx(o)}
 
 /* ---------------- TOEY (equipment master) ---------------- */
-const DEF={station:"PAS",store:"A020",planner:"PAS",mainwc:"APASPS02",costc:"A302301011",class:"Z_LN"};
+const DEF={station:"PAS",store:"A020",planner:"PAS",mainwc:"APASPS02",costc:"A302301000",class:"Z_LN"};
 const SYS=[["LV","ระบบจำหน่ายแรงต่ำ 400/230 V"],["HV","ระบบจำหน่ายแรงสูง 22/33 KV"],["UG22","Under Ground Cable 22/33 KV"],["SUB22","Submarine Cable 22/33 KV"],["115","สายส่ง 115 KV"],["UG115","Under Ground Cable 115 KV"],["SUB115","Submarine Cable 115 KV"]];
 const WORK=[["","— ไม่ติ๊ก —"],["PS","อุปกรณ์จากการปิดงานก่อสร้าง กส.3 (PS)"],["PM","อุปกรณ์ติดตั้งใหม่ทดแทนของเดิมชำรุด (PM)"]];
 const CIRC=[["","— เลือก —"],["F1","F1"],["F2","F2"],["F3","F3"],["F4","F4"],["F5","F5"]];
@@ -317,7 +317,7 @@ const OBJ=[["","— ไม่ติ๊ก —"],["Z4600","Z4600 - หม้อ�
 const F={line:[["system","อุปกรณ์",0,0,SYS],["wbs","หมายเลข WBS",1],["circuit","วงจรที่",1,0,CIRC],["location","สถานที่ติดตั้ง",1,1],["wire","ขนาดสาย (เช่น 50 AW)",1],["length","ความยาวระบบจำหน่าย (วงจร-กม.)",1],["gis","GIS TAG (ต่อจาก A023-GISTAG)",1],["equip","รหัสอุปกรณ์",1],["asset","รหัสทรัพย์สิน",1]],
  tr:[["work","ที่มาอุปกรณ์",0,0,WORK],["objtype","ประเภทอุปกรณ์ (Object Type)",0,0,OBJ],["peano","PEA NO",1],["wbs","หมายเลขใบสั่งงาน/WBS",1],["circuit","วงจรที่",1,0,CIRC],["location","สถานที่ติดตั้ง",1,1],["gis","GIS TAG (ต่อจาก A023-GISTAG)",1],["equip","รหัสอุปกรณ์",1],["asset","รหัสทรัพย์สิน",1]]};
 const COMMON=[["station","สถานีไฟฟ้า"],["store","คลังพัสดุ"],["planner","กลุ่มผู้วางแผน"],["mainwc","ศูนย์งานหลัก"],["costc","ศูนย์ต้นทุน"],["class","คลาสอุปกรณ์"]];
-const EQK="pea-eqform-v1";let forms=LS.get(EQK,[]);const eqSave=()=>LS.set(EQK,forms);
+const EQK="pea-eqform-v1";let forms=LS.get(EQK,[]).map(f=>f.costc==="A302301011"?{...f,costc:"A302301000"}:f);const eqSave=()=>LS.set(EQK,forms);
 const blank=t=>{const o={type:t,...DEF};for(const [k,,,,opt] of F[t])o[k]=opt?opt[0][0]:"";return o};
 const isHV=f=>f.type==="line"&&f.system==="HV";
 function eqField(i,f,[k,lab,req,wide,opt]){
